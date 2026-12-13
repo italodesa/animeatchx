@@ -4,7 +4,7 @@ export async function getRandomAnime(id){
      const query = `
         query ($page: Int, $perPage: Int) {
             Page(page: $page, perPage: $perPage) {
-                media(type: ANIME, sort: ID_DESC) {
+                media(type: ANIME, sort: ID_DESC, isAdult: false, genre_not_in: ["Hentai"]) {
                     id
                     title {
                         romaji
