@@ -1,4 +1,4 @@
-# Animatch
+# Animeatchx
 
 Um site para descobrir animes no estilo "Tinder": os animes aparecem um por vez em cards, e você desliza para a direita para curtir ou para a esquerda para passar. Funciona no desktop e no celular.
 
