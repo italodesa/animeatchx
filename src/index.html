@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Animatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">animatch</h1>
+    <button id="favoritesBtn" class="fav-btn" type="button">
+      Favoritos <span id="favCount" class="fav-count">0</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <div id="deck" class="deck" aria-live="polite"></div>
+
+    <div id="status" class="status" hidden>
+      <p id="statusText"></p>
+      <button id="retryBtn" class="retry-btn" type="button" hidden>Tentar de novo</button>
+    </div>
+  </main>
+
+  <div class="actions">
+    <button id="nopeBtn" class="action nope" type="button" aria-label="Passar este anime">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <button id="likeBtn" class="action like" type="button" aria-label="Curtir este anime">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" /></svg>
+    </button>
+  </div>
+  <p class="hint">Arraste o card ou use as setas ← →</p>
+
+  <dialog id="favDialog" class="fav-dialog">
+    <div class="fav-head">
+      <h2>Seus favoritos</h2>
+      <button id="closeFav" class="close-btn" type="button" aria-label="Fechar">×</button>
+    </div>
+    <ul id="favList" class="fav-list"></ul>
+    <p id="favEmpty" class="fav-empty">Nenhum anime curtido ainda. Deslize um card para a direita.</p>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
