@@ -1,26 +1,28 @@
 const API_URL = "https://graphql.anilist.co";
 
 export async function getRandomAnime(id){
-     const query = `
-        query ($page: Int, $perPage: Int) {
-            Page(page: $page, perPage: $perPage) {
-                media(type: ANIME, sort: ID_DESC, isAdult: false, genre_not_in: ["Hentai"]) {
-                    id
-                    title {
-                        romaji
-                        english
-                    }
-                    coverImage {
-                        large
-                    }
-                    episodes
-                    averageScore
-                    genres
-                    description
-                }
+    const query = `
+    query ($page: Int, $perPage: Int, $startDate: FuzzyDateInt) {
+        Page(page: $page, perPage: $perPage) {
+            media(
+                type: ANIME,
+                sort: POPULARITY_DESC,
+                isAdult: false,
+                genre_not_in: ["Hentai"],
+                status_in: [RELEASING, FINISHED],
+                startDate_greater: $startDate
+            ) {
+                id
+                title { romaji english }
+                coverImage { large }
+                episodes
+                averageScore
+                genres
+                description
             }
         }
-    `;
+    }
+`;
 
     const page = Math.floor(Math.random() * 100) + 1;
 
